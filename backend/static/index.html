@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ESP32 WiFi Positioning Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">ESP32 WiFi Positioning</p>
+          <h1>RSSI 测距 + 最小二乘实时仪表盘</h1>
+          <p class="subtitle">
+            实时查看 Anchor 状态、RSSI、距离、二维坐标、残差协方差和与真值对比误差。
+          </p>
+        </div>
+        <div class="actions">
+          <button id="startSim">启动模拟器</button>
+          <button id="stopSim" class="ghost">停止模拟器</button>
+        </div>
+      </section>
+
+      <section class="grid top-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Anchor 状态</h2>
+            <span id="serverTime"></span>
+          </div>
+          <div id="anchorList" class="anchor-list"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Tag 结果</h2>
+            <span id="tagId"></span>
+          </div>
+          <div class="metrics" id="estimateMetrics"></div>
+        </article>
+      </section>
+
+      <section class="grid mid-grid">
+        <article class="panel wide">
+          <div class="panel-head">
+            <h2>房间平面图</h2>
+            <span id="zoneLabel"></span>
+          </div>
+          <canvas id="roomCanvas" width="760" height="420"></canvas>
+        </article>
+        <article class="panel">
+          <div class="panel-head">
+            <h2>真值控制</h2>
+          </div>
+          <form id="truthForm" class="truth-form">
+            <label>
+              X (m)
+              <input type="number" step="0.01" id="truthX" />
+            </label>
+            <label>
+              Y (m)
+              <input type="number" step="0.01" id="truthY" />
+            </label>
+            <div class="form-actions">
+              <button type="submit">设置真值</button>
+              <button type="button" id="clearTruth" class="ghost">清除</button>
+            </div>
+          </form>
+          <div id="truthMetrics" class="truth-metrics"></div>
+        </article>
+      </section>
+
+      <section class="grid bottom-grid">
+        <article class="panel wide">
+          <div class="panel-head">
+            <h2>RSSI 历史</h2>
+          </div>
+          <canvas id="rssiCanvas" width="760" height="240"></canvas>
+        </article>
+        <article class="panel">
+          <div class="panel-head">
+            <h2>当前扫描</h2>
+          </div>
+          <div id="scanTable"></div>
+        </article>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+  </html>
+

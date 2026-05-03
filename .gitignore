@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+.idea/
+.vscode/
+dist/
+build/
+backend/__pycache__/
+tests/__pycache__/
+tools/*.log
+firmware/**/build/
+firmware/**/sdkconfig
+firmware/**/sdkconfig.old
+*.bin
+*.elf
+*.map
